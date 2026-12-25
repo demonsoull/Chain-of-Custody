@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chain of Custody — Episode 1</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #080a0e;
+      --panel: #10141c;
+      --border: #222938;
+      --text: #e8e6df;
+      --muted: #9aa3b2;
+      --accent: #c93b2b;
+      --accent-hover: #e14a39;
+      --gold: #d4a74a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #151b26 0%, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 20px 56px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 960px;
+    }
+    .hero {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      background: #05070a;
+    }
+    .hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 460px;
+      object-fit: cover;
+      filter: brightness(0.76) contrast(1.06);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8,10,14,0.12) 0%, rgba(8,10,14,0.55) 55%, rgba(8,10,14,0.96) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+    }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(212, 167, 74, 0.12);
+      border: 1px solid rgba(212, 167, 74, 0.35);
+      padding: 5px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+    .tagline {
+      color: #c7ccd6;
+      font-size: 15px;
+      max-width: 640px;
+      line-height: 1.55;
+    }
+    .section-title {
+      font-size: 12px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 28px 0 14px;
+    }
+    .episodes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .card.active {
+      border-color: rgba(201, 59, 43, 0.55);
+      box-shadow: 0 12px 32px rgba(201, 59, 43, 0.12);
+    }
+    .card.locked {
+      opacity: 0.62;
+    }
+    .ep-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 13px 20px;
+      border-radius: 8px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-play {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-play:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-locked {
+      background: #1a202c;
+      color: #7d8799;
+      border: 1px solid #2a3242;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .controls {
+      margin-top: 24px;
+      background: rgba(16, 20, 28, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .controls strong {
+      color: var(--text);
+      background: #1b2230;
+      border: 1px solid #2d374b;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 12px;
+      margin-right: 4px;
+    }
+    .controls span { margin-right: 14px; display: inline-block; }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: #6b7485;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="cover_art.png" alt="Chain of Custody Cover Art" />
+      <div class="hero-overlay">
+        <span class="badge">First-Person Crime Horror • Browser Edition</span>
+        <h1>Chain of Custody</h1>
+        <p class="tagline">
+          02:14 AM at Pike County Property &amp; Evidence Warehouse. A revoked keycard just unlocked Evidence Cage 4—and you're the only watchman on duty.
+        </p>
+      </div>
+    </header>
+
+    <div class="section-title">Select Episode</div>
+    <section class="episodes">
+      <article class="card active">
+        <div>
+          <div class="ep-num">Episode 01 • Playable Now</div>
+          <h2>Night Shift: Warehouse #4</h2>
+          <p>
+            Investigate Case #214, uncover why ex-guard Tom Reyes's revoked card swiped at Cage 4, manage building power, and survive the night.
+          </p>
+        </div>
+        <a class="btn btn-play" href="ep1/index.html">&#9654; Play Episode 1</a>
+      </article>
+
+      <article class="card locked">
+        <div>
+          <div class="ep-num">Episode 02 • Locked</div>
+          <h2>The Second Evidence</h2>
+          <p>
+            The aftermath of Warehouse #4. Follow the trail beyond Pike County as the cover-up widens.
+          </p>
+        </div>
+        <span class="btn btn-locked">Coming Soon</span>
+      </article>
+    </section>
+
+    <section class="controls">
+      <span><strong>WASD</strong> Move</span>
+      <span><strong>Mouse</strong> Look</span>
+      <span><strong>Shift</strong> Sprint</span>
+      <span><strong>C</strong> Crouch</span>
+      <span><strong>E</strong> Interact</span>
+      <span><strong>F</strong> Flashlight</span>
+      <span><strong>G</strong> Drop Flashlight</span>
+      <span><strong>Esc</strong> Pause / Unlock Mouse</span>
+    </section>
+
+    <footer>&copy; 2026 hachimiso &bull; Best played on desktop Chrome, Edge, or Firefox with headphones</footer>
+  </div>
+</body>
+</html>
